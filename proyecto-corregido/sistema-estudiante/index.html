@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema web para registrar producción diaria de leche y maíz en una finca rural." />
+  <title>AgroSmart Rural - Control de producción</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="hero">
+    <div class="hero__content">
+      <p class="tag">Sistema de seguimiento agropecuario</p>
+      <h1>AgroSmart Rural</h1>
+      <p class="hero-text">
+        Registro diario de leche y maíz para apoyar la toma de decisiones en la Finca La Esperanza.
+      </p>
+    </div>
+
+    <div class="toolbar" aria-label="Acciones principales del sistema">
+      <button type="button" id="btnDemo">Cargar demo</button>
+      <button type="button" id="btnExportCSV">Exportar CSV</button>
+      <button type="button" id="btnExportJSON">Exportar JSON</button>
+      <button type="button" id="btnLimpiar" class="button-danger">Limpiar</button>
+      <button type="button" id="btnTema" aria-pressed="false">Tema oscuro</button>
+    </div>
+  </header>
+
+  <main id="contenido" class="layout">
+    <section class="panel dashboard" aria-label="Indicadores principales">
+      <article class="card card--leche">
+        <span>Total leche</span>
+        <strong id="kpiLeche">0 L</strong>
+        <small>Producción acumulada</small>
+      </article>
+      <article class="card card--maiz">
+        <span>Total maíz</span>
+        <strong id="kpiMaiz">0 kg</strong>
+        <small>Cosecha acumulada</small>
+      </article>
+      <article class="card card--promedio">
+        <span>Promedio leche</span>
+        <strong id="kpiPromedio">0 L</strong>
+        <small>Promedio por registro</small>
+      </article>
+      <article class="card card--alertas">
+        <span>Alertas</span>
+        <strong id="kpiAlertas">0</strong>
+        <small>Registros con riesgo</small>
+      </article>
+    </section>
+
+    <section class="panel grid-dos">
+      <form id="formRegistro" class="formulario" novalidate>
+        <div>
+          <p class="eyebrow">Captura operativa</p>
+          <h2>Nuevo registro diario</h2>
+          <p>Ingresa datos de producción para analizar el estado de la finca.</p>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required />
+        </div>
+
+        <div class="form-grid">
+          <div class="campo">
+            <label for="leche">Litros de leche</label>
+            <input type="number" id="leche" name="leche" min="0" step="0.1" placeholder="Ej: 18" required />
+          </div>
+
+          <div class="campo">
+            <label for="maiz">Kilos de maíz</label>
+            <input type="number" id="maiz" name="maiz" min="0" step="0.1" placeholder="Ej: 42" required />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="animales">Animales en producción</label>
+          <input type="number" id="animales" name="animales" min="1" step="1" placeholder="Ej: 6" required />
+        </div>
+
+        <div class="campo">
+          <label for="nota">Observación</label>
+          <textarea id="nota" name="nota" rows="3" maxlength="160" placeholder="Ej: Día lluvioso, hubo poco pasto"></textarea>
+        </div>
+
+        <button type="submit" class="principal">Registrar producción</button>
+        <p id="mensaje" class="mensaje" role="status" aria-live="polite">Listo para registrar datos.</p>
+      </form>
+
+      <aside class="reporte" aria-label="Reporte rápido de producción">
+        <div class="section-title compact">
+          <div>
+            <p class="eyebrow">Lectura técnica</p>
+            <h2>Reporte rápido</h2>
+          </div>
+          <span id="estadoGeneral" class="badge badge--neutral">Sin datos</span>
+        </div>
+        <p id="reporteTexto">Aún no hay información suficiente para generar recomendaciones.</p>
+        <canvas id="grafico" width="520" height="260" aria-label="Gráfico de producción de leche y maíz"></canvas>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Historial</p>
+          <h2>Registros de producción</h2>
+        </div>
+        <p>La tabla se actualiza automáticamente cuando se registran o eliminan datos.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Leche</th>
+              <th scope="col">Maíz</th>
+              <th scope="col">Animales</th>
+              <th scope="col">Leche/animal</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaRegistros">
+            <tr>
+              <td colspan="7">Sin registros.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel diagnostico">
+      <div class="section-title compact">
+        <div>
+          <p class="eyebrow">QA</p>
+          <h2>Panel de diagnóstico</h2>
+        </div>
+      </div>
+      <p>Registro técnico de acciones ejecutadas en el sistema.</p>
+      <ul id="diagnosticoLista">
+        <li>Sistema base cargado.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Pruebas técnicas ejecutadas
+
+1. node --check js/app.js
+Resultado: aprobado. El archivo JavaScript no presenta errores de sintaxis detectados por Node.js.
+
+2. Revisión estructural de HTML con BeautifulSoup
+Resultado: aprobado. No se encontraron IDs duplicados y existen los elementos requeridos por el JavaScript.
+
+3. Render de evidencia con WeasyPrint + rasterizado de PDF
+Resultado: aprobado para evidencia visual estática. Se generaron capturas de estado inicial antes/después.
+
+Limitación técnica del entorno:
+No se pudo usar Chromium/Playwright para abrir la consola real del navegador porque el entorno bloqueó la navegación headless. La validación funcional se complementó con revisión de código, node --check y verificación estructural del HTML.
